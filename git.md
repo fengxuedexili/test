@@ -12,7 +12,7 @@
 | 标签 | `v0.1.0`（已推送，指向 `1af3392`） |
 | 工作区 | clean |
 | 跟踪文件 | 793 个（无 `target/dist/node_modules/logs/uploadPath`） |
-| 本仓库代理 | `http.proxy` / `https.proxy` = `http://127.0.0.1:7897`（跟随系统 IE 代理） |
+| 本仓库代理 | `http.proxy` / `https.proxy` = `http://127.0.0.1:7897`（跟随系统 IE 代理）；代理未启动时可临时直连推送 |
 | 凭据 | Windows 凭据管理器已保存 GitHub HTTPS 凭据（用户 `fengxuedexili`）；仓库内无 Token/密码 |
 
 > 状态：**已推送成功**。仓库页面：https://github.com/fengxuedexili/test
@@ -327,6 +327,12 @@ git config --unset http.proxy
 
 ```powershell
 git config --unset https.proxy
+```
+
+临时直连（不修改配置，代理未启动时可用）：
+
+```powershell
+git -c http.proxy= -c https.proxy= push
 ```
 
 > 判断方法：浏览器能打开 GitHub，但 `git ls-remote` 报 `Recv failure: Connection was reset`，通常是 Git 未走系统代理。

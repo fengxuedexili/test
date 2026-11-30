@@ -64,3 +64,8 @@ export function getStores(params) {
 export function getStoreProvinces() {
   return request({ url: '/api/site/store/provinces', method: 'get' })
 }
+
+// 公司展示（历年成就 / 上下游供应商 / 产品创新）
+export function getCompany() {
+  return request({ url: '/api/site/company', method: 'get' })
+}

@@ -134,6 +134,7 @@ Test-Api 'article page'             "$BaseUrl/api/site/article/page?pageNum=1&pa
 Test-Api 'page privacy'             "$BaseUrl/api/site/page/privacy"
 Test-Api 'store list'               "$BaseUrl/api/site/store"
 Test-Api 'store provinces'          "$BaseUrl/api/site/store/provinces"
+Test-Api 'company display'          "$BaseUrl/api/site/company"
 Test-Text 'sitemap.xml'             "$BaseUrl/api/site/sitemap.xml" '<urlset'
 Test-Text 'robots.txt'              "$BaseUrl/api/site/robots.txt" 'Sitemap:'
 
@@ -145,6 +146,7 @@ if (-not $SkipWeb) {
   Test-Page 'web store'     "$SiteUrl/store"
   Test-Page 'web booking'   "$SiteUrl/booking"
   Test-Page 'web about'     "$SiteUrl/p/about"
+  Test-Page 'web company'   "$SiteUrl/company"
 }
 
 # ---------- 后台 ----------

@@ -7,6 +7,7 @@ const routes = [
   { path: '/booking', name: 'booking', component: () => import('@/views/BookingView.vue'), meta: { title: '预约体验' } },
   { path: '/store', name: 'store', component: () => import('@/views/StoreView.vue'), meta: { title: '门店查询' } },
   { path: '/news', name: 'news', component: () => import('@/views/NewsListView.vue'), meta: { title: '新闻资讯' } },
+  { path: '/company', name: 'company', component: () => import('@/views/CompanyView.vue'), meta: { title: '公司实力' } },
   { path: '/news/:id', name: 'news-detail', component: () => import('@/views/NewsDetailView.vue'), meta: { title: '资讯详情' } },
   { path: '/p/:slug', name: 'site-page', component: () => import('@/views/PageView.vue'), meta: { title: '页面' } },
   { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('@/views/NotFoundView.vue'), meta: { title: '页面不存在' } }

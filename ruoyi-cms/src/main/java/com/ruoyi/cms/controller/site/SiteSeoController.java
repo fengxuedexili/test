@@ -65,6 +65,7 @@ public class SiteSeoController
         addUrl(sb, base + "/product", "weekly", "0.9");
         addUrl(sb, base + "/news", "daily", "0.8");
         addUrl(sb, base + "/store", "weekly", "0.7");
+        addUrl(sb, base + "/company", "monthly", "0.7");
 
         CmsCategory categoryQuery = new CmsCategory();
         categoryQuery.setStatus("0");

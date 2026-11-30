@@ -19,6 +19,9 @@
 | 13 | `13-roles-demo.sql` | **仅开发环境**：内容运营/线索专员角色、菜单分配与演示账号 | 是（`INSERT IGNORE`） |
 | 14 | `14-store-series-demo.sql` | **仅开发环境**：4 个产品系列 + 6 家门店（含 1 家停用）+ 产品挂系列 | 是（固定主键 + `INSERT IGNORE`） |
 | 15 | `15-dashboard-menu.sql` | 「运营看板」菜单（3250）与 `content_ops`/`lead_sales` 授权 | 是（`NOT EXISTS` + `INSERT IGNORE`） |
+| 16 | `16-company-schema.sql` | 公司展示表 `cms_company_item`（成就/供应商/创新） | 是（`CREATE TABLE IF NOT EXISTS`） |
+| 17 | `17-company-menu.sql` | 「公司展示」菜单（3260~3264）与 `content_ops` 授权 | 是（`NOT EXISTS` + `INSERT IGNORE`） |
+| 18 | `18-company-demo.sql` | **仅开发环境**：成就 6 + 供应商 6 + 创新 4 | 是（固定主键 + `INSERT IGNORE`） |
 
 ```bash
 mysql -uroot -p -e "CREATE DATABASE IF NOT EXISTS site DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
@@ -37,6 +40,9 @@ mysql -uroot -p site < 12-site-seo.sql
 mysql -uroot -p site < 13-roles-demo.sql     # 生产环境跳过
 mysql -uroot -p site < 14-store-series-demo.sql   # 生产环境跳过
 mysql -uroot -p site < 15-dashboard-menu.sql
+mysql -uroot -p site < 16-company-schema.sql
+mysql -uroot -p site < 17-company-menu.sql
+mysql -uroot -p site < 18-company-demo.sql     # 生产环境跳过
 ```
 
 说明：

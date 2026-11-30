@@ -1,15 +1,15 @@
 # site · 企业官网（前后端分离）
 
 > 方案 B（从零搭建）的**正式工程**。基座：RuoYi 3.9.1 / Spring Boot 3.5.11 / JDK 17+。
-> 规划文档在 `..\1117\docs\`，本工程按 `docs/11` 的「方案 B」执行；Day 1 = 基座与数据层，Day 2 = 内容模型与前台接口，Day 3 = 前端工程与联调，Day 4 = Banner 与可视化编辑，Day 5 = 线索模块，Day 6 = 图片链路修复，Day 7 = 产品看点，Day 8 = 文章与单页，Day 9 = SEO 收口，Day 10 = 上线收口（安全与权限）+ 首页资讯，Day 11 = 产品系列与门店查询，Day 12 = 后台看板 + 单页区块可视化，Day 13 = M1 上线准备，Day 14 = Swagger 接口文档集成。
+> 规划文档在 `..\1117\docs\`，本工程按 `docs/11` 的「方案 B」执行；Day 1 = 基座与数据层，Day 2 = 内容模型与前台接口，Day 3 = 前端工程与联调，Day 4 = Banner 与可视化编辑，Day 5 = 线索模块，Day 6 = 图片链路修复，Day 7 = 产品看点，Day 8 = 文章与单页，Day 9 = SEO 收口，Day 10 = 上线收口（安全与权限）+ 首页资讯，Day 11 = 产品系列与门店查询，Day 12 = 后台看板 + 单页区块可视化，Day 13 = M1 上线准备，Day 14 = Swagger 接口文档集成，Day 15 = 公司展示（成就/供应商/创新）。
 
-## 1. 当前状态（Day 1–14 已完成）
+## 1. 当前状态（Day 1–15 已完成）
 
 | 项 | 状态 |
 |---|---|
 | 后端工程（8 模块，含新增 `ruoyi-cms`） | ✅ `mvn clean package` 通过，产物 `ruoyi-admin/target/site-server.jar` |
-| 数据库 `site` | ✅ 26 张表（18 张 `sys_*` + 8 张 `cms_*`）；4 栏目 / 5 产品演示数据 |
-| 后台菜单 | ✅ 内容管理（看板/栏目/系列/产品/Banner/文章/单页/门店/线索）已入库，`menu_id` 3000 段 |
+| 数据库 `site` | ✅ 27 张表（18 张 `sys_*` + 9 张 `cms_*`）；4 栏目 / 5 产品演示数据 |
+| 后台菜单 | ✅ 内容管理（看板/栏目/系列/产品/Banner/文章/单页/门店/线索/公司展示）已入库，`menu_id` 3000 段 |
 | 站点参数 / 字典 | ✅ `site.*` 9 个参数；5 类业务字典（16 条） |
 | `cms` 领域模型 | ✅ 栏目 + 产品（domain / mapper / service / XML，含树形、软删除、JSON 解析） |
 | 前台接口 | ✅ `/api/site/config`、`category/tree`、`product/{page,recommend,{id}}`、`banner`、`lead`、`article/{page,{id}}`、`page/{slug}`、`store`、`store/provinces`、`sitemap.xml`、`robots.txt` |
@@ -29,11 +29,12 @@
 | **运营看板** | ✅ `/cms/dashboard/summary`：线索/产品/文章/门店计数 + 近 7 天线索趋势 + 最近线索与最新文章；`content_ops`/`lead_sales` 均可访问 |
 | **单页区块可视化** | ✅ 正文（Quill）/ 图文（上传+左右互换）区块编辑器，上下移动/删除/校验；服务端清洗与 JSON 校验不变 |
 | **后台前端 `site-admin`** | ✅ Vue2 + Element UI，5174；看板/栏目/系列/产品/Banner/线索/文章/单页/门店管理；`build:prod` 通过 |
-| **官网前台 `site-web`** | ✅ Vue3 + Vite6 + Vuex，80；首页/产品/资讯/门店/预约/单页；`npm run build` 通过 |
+| **官网前台 `site-web`** | ✅ Vue3 + Vite6 + Vuex，80；首页/产品/资讯/公司实力/门店/预约/单页；`npm run build` 通过 |
 | 安全基线 | ✅ 去掉了 demo 的匿名上传/越权白名单；DB 密码与 JWT secret 支持环境变量覆盖 |
 | 图片/上传链路 | ✅ 上传目录改为项目根 `uploadPath`（`SITE_UPLOAD_PATH` 可覆盖）；路径反斜杠归一；前台/后台代理 `/profile` |
 | **M1 上线准备** | ✅ Git 已推送 GitHub（`origin/main`，tag `v0.1.0`）；`application-prod.yml`（关 Swagger/Druid、JWT fail-fast）；Nginx/systemd/env 模板；CORS 可配置；一键冒烟（29 项） |
-| **Swagger 接口文档** | ✅ springdoc 2.8.16；分组 `cms-admin`（35 路径）/ `site-api`（14 路径）；JWT Authorize；18 个控制器中文 `@Tag/@Operation`；生产关闭 |
+| **Swagger 接口文档** | ✅ springdoc 2.8.16；分组 `cms-admin`（39 路径）/ `site-api`（15 路径）；JWT Authorize；18+ 控制器中文 `@Tag/@Operation`；生产关闭 |
+| **公司展示模块** | ✅ `/company`：历年成就时间线 + 上下游供应商 + 产品创新；后台 `/cms/company` CRUD 与类型化表单 |
 | 上线待办（OSS / 域名证书 / 地图 / 预渲染） | ⏳ 需外部资源或单独排期 |
 
 ## 2. 目录结构
@@ -53,7 +54,7 @@ site/
 │  ├─ domain/ + domain/vo/     实体与前台 VO
 │  ├─ mapper/ + service/impl/  MyBatis 接口与业务实现
 │  └─ resources/mapper/cms/    XML 映射
-├─ sql/                        01 基础库 → … → 15 看板菜单（详见 sql/README.md）
+├─ sql/                        01 基础库 → … → 18 公司展示（详见 sql/README.md）
 ├─ deploy/                     ★ 生产部署：nginx / systemd / env 样例 / 安全加固 SQL / 部署手册
 ├─ bin/                        package/run/clean/stop + dev-server/dev-web/dev-admin + smoke（冒烟）
 ├─ site-admin/                 后台前端（Vue2 + Element UI，5174）
@@ -93,6 +94,9 @@ mysql -uroot -p site < sql/12-site-seo.sql
 mysql -uroot -p site < sql/13-roles-demo.sql     # 仅开发环境（演示角色/账号）
 mysql -uroot -p site < sql/14-store-series-demo.sql   # 仅开发环境（系列/门店演示）
 mysql -uroot -p site < sql/15-dashboard-menu.sql      # 运营看板菜单与授权
+mysql -uroot -p site < sql/16-company-schema.sql
+mysql -uroot -p site < sql/17-company-menu.sql
+mysql -uroot -p site < sql/18-company-demo.sql   # 仅开发环境（公司展示演示）
 ```
 
 > 说明：`01` 来自 RuoYi 3.9.1 运行库导出，只含 `sys_*`，已剔除先期 demo 的业务表/测试账号/自定义菜单；`06`~`08` 为演示数据（栏目/产品/Banner/线索），生产跳过；默认账号 `admin / admin123`。
@@ -244,6 +248,7 @@ bin\dev-admin.bat                   # 后台 5174
 | `docs\day-12-看板与区块编辑器.md` | Day 12：运营看板 / 单页 blocks 可视化 |
 | `docs\day-13-M1上线准备.md` | Day 13：Git / 生产配置 / Nginx / 安全自检 / 冒烟 |
 | `docs\day-14-Swagger集成.md` | Day 14：Swagger 分组 / JWT 授权 / 注解规范 |
+| `docs\day-15-公司展示.md` | Day 15：历年成就 / 上下游供应商 / 产品创新 |
 | `deploy\README.md` | 生产部署手册（环境变量、systemd、Nginx、发布回滚） |
 | `git.md` | Git 当前状态、远端选择、推送指令与日常流程 |
 | `阶段性总结.md` | 阶段性总结：范围、功能、设计、验证、风险与下一阶段 |

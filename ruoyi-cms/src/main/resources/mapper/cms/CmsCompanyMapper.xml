@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.cms.mapper.CmsCompanyMapper">
+
+    <resultMap type="CmsCompanyItem" id="CmsCompanyItemResult">
+        <id property="itemId" column="item_id" />
+        <result property="type" column="type" />
+        <result property="year" column="year" />
+        <result property="title" column="title" />
+        <result property="subtitle" column="subtitle" />
+        <result property="description" column="description" />
+        <result property="image" column="image" />
+        <result property="linkUrl" column="link_url" />
+        <result property="partnerType" column="partner_type" />
+        <result property="sort" column="sort" />
+        <result property="status" column="status" />
+        <result property="delFlag" column="del_flag" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+        <result property="remark" column="remark" />
+    </resultMap>
+
+    <sql id="selectCompanyVo">
+        select item_id, `type`, `year`, title, subtitle, description, image, link_url,
+               partner_type, sort, status, del_flag, create_by, create_time, update_by, update_time, remark
+        from cms_company_item
+    </sql>
+
+    <select id="selectCompanyList" parameterType="CmsCompanyItem" resultMap="CmsCompanyItemResult">
+        <include refid="selectCompanyVo" />
+        <where>
+            del_flag = '0'
+            <if test="type != null and type != ''">AND `type` = #{type}</if>
+            <if test="title != null and title != ''">AND title like concat('%', #{title}, '%')</if>
+            <if test="year != null and year != ''">AND `year` = #{year}</if>
+            <if test="partnerType != null and partnerType != ''">AND partner_type = #{partnerType}</if>
+            <if test="status != null and status != ''">AND status = #{status}</if>
+        </where>
+        order by field(`type`, 'achievement', 'partner', 'innovation'), sort asc, `year` desc, item_id asc
+    </select>
+
+    <select id="selectSiteCompanyItems" resultMap="CmsCompanyItemResult">
+        <include refid="selectCompanyVo" />
+        where del_flag = '0' and status = '0' and `type` = #{type}
+        order by sort asc, `year` desc, item_id asc
+    </select>
+
+    <select id="selectCompanyItemById" parameterType="Long" resultMap="CmsCompanyItemResult">
+        <include refid="selectCompanyVo" />
+        where item_id = #{itemId}
+    </select>
+
+    <insert id="insertCompanyItem" parameterType="CmsCompanyItem" useGeneratedKeys="true" keyProperty="itemId">
+        insert into cms_company_item
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="type != null">`type`,</if>
+            <if test="year != null">`year`,</if>
+            <if test="title != null">title,</if>
+            <if test="subtitle != null">subtitle,</if>
+            <if test="description != null">description,</if>
+            <if test="image != null">image,</if>
+            <if test="linkUrl != null">link_url,</if>
+            <if test="partnerType != null">partner_type,</if>
+            <if test="sort != null">sort,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="remark != null">remark,</if>
+            create_time
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="type != null">#{type},</if>
+            <if test="year != null">#{year},</if>
+            <if test="title != null">#{title},</if>
+            <if test="subtitle != null">#{subtitle},</if>
+            <if test="description != null">#{description},</if>
+            <if test="image != null">#{image},</if>
+            <if test="linkUrl != null">#{linkUrl},</if>
+            <if test="partnerType != null">#{partnerType},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="remark != null">#{remark},</if>
+            sysdate()
+        </trim>
+    </insert>
+
+    <update id="updateCompanyItem" parameterType="CmsCompanyItem">
+        update cms_company_item
+        <set>
+            <if test="type != null">`type` = #{type},</if>
+            <if test="year != null">`year` = #{year},</if>
+            <if test="title != null">title = #{title},</if>
+            <if test="subtitle != null">subtitle = #{subtitle},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="image != null">image = #{image},</if>
+            <if test="linkUrl != null">link_url = #{linkUrl},</if>
+            <if test="partnerType != null">partner_type = #{partnerType},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            update_time = sysdate()
+        </set>
+        where item_id = #{itemId}
+    </update>
+
+    <update id="deleteCompanyItemByIds" parameterType="Long">
+        update cms_company_item set del_flag = '2' where item_id in
+        <foreach item="itemId" collection="array" open="(" separator="," close=")">
+            #{itemId}
+        </foreach>
+    </update>
+
+</mapper>

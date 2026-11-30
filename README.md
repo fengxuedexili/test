@@ -1,9 +1,9 @@
 # site · 企业官网（前后端分离）
 
 > 方案 B（从零搭建）的**正式工程**。基座：RuoYi 3.9.1 / Spring Boot 3.5.11 / JDK 17+。
-> 规划文档在 `..\1117\docs\`，本工程按 `docs/11` 的「方案 B」执行；Day 1 = 基座与数据层，Day 2 = 内容模型与前台接口，Day 3 = 前端工程与联调，Day 4 = Banner 与可视化编辑，Day 5 = 线索模块，Day 6 = 图片链路修复，Day 7 = 产品看点，Day 8 = 文章与单页，Day 9 = SEO 收口，Day 10 = 上线收口（安全与权限）+ 首页资讯，Day 11 = 产品系列与门店查询，Day 12 = 后台看板 + 单页区块可视化，Day 13 = M1 上线准备，Day 14 = Swagger 接口文档集成，Day 15 = 公司展示（成就/供应商/创新）。
+> 规划文档在 `..\1117\docs\`，本工程按 `docs/11` 的「方案 B」执行；Day 1 = 基座与数据层，Day 2 = 内容模型与前台接口，Day 3 = 前端工程与联调，Day 4 = Banner 与可视化编辑，Day 5 = 线索模块，Day 6 = 图片链路修复，Day 7 = 产品看点，Day 8 = 文章与单页，Day 9 = SEO 收口，Day 10 = 上线收口（安全与权限）+ 首页资讯，Day 11 = 产品系列与门店查询，Day 12 = 后台看板 + 单页区块可视化，Day 13 = M1 上线准备，Day 14 = Swagger 接口文档集成，Day 15 = 公司展示（成就/供应商/创新），Day 16 = POM/IDE 报错修复。
 
-## 1. 当前状态（Day 1–15 已完成）
+## 1. 当前状态（Day 1–16 已完成）
 
 | 项 | 状态 |
 |---|---|
@@ -35,6 +35,7 @@
 | **M1 上线准备** | ✅ Git 已推送 GitHub（`origin/main`，tag `v0.1.0`）；`application-prod.yml`（关 Swagger/Druid、JWT fail-fast）；Nginx/systemd/env 模板；CORS 可配置；一键冒烟（29 项） |
 | **Swagger 接口文档** | ✅ springdoc 2.8.16；分组 `cms-admin`（39 路径）/ `site-api`（15 路径）；JWT Authorize；18+ 控制器中文 `@Tag/@Operation`；生产关闭 |
 | **公司展示模块** | ✅ `/company`：历年成就时间线 + 上下游供应商 + 产品创新；后台 `/cms/company` CRUD 与类型化表单 |
+| **POM / IDE 修复** | ✅ 父坐标改为 `com.ruoyi:site`（消除与旧基座冲突）；`mvn -N install`；VS Code 工作区排除旧工程 |
 | 上线待办（OSS / 域名证书 / 地图 / 预渲染） | ⏳ 需外部资源或单独排期 |
 
 ## 2. 目录结构
@@ -249,6 +250,7 @@ bin\dev-admin.bat                   # 后台 5174
 | `docs\day-13-M1上线准备.md` | Day 13：Git / 生产配置 / Nginx / 安全自检 / 冒烟 |
 | `docs\day-14-Swagger集成.md` | Day 14：Swagger 分组 / JWT 授权 / 注解规范 |
 | `docs\day-15-公司展示.md` | Day 15：历年成就 / 上下游供应商 / 产品创新 |
+| `docs\day-16-POM与IDE修复.md` | Day 16：父坐标冲突与 VS Code Java 报错修复 |
 | `deploy\README.md` | 生产部署手册（环境变量、systemd、Nginx、发布回滚） |
 | `git.md` | Git 当前状态、远端选择、推送指令与日常流程 |
 | `未来规划.md` | 扩展方向：上线闭环、内容/转化/运营、多端、技术专项、优先级与路线图 |

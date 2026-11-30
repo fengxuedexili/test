@@ -13,6 +13,10 @@ import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.system.service.ISysConfigService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 /**
  * 官网前台 - 站点配置
  *
@@ -20,6 +24,8 @@ import com.ruoyi.system.service.ISysConfigService;
  *
  * @author site
  */
+@Tag(name = "前台-站点配置", description = "站点名称/Logo/联系方式/备案/SEO 默认值（来自 sys_config）")
+@SecurityRequirements
 @Anonymous
 @RestController
 @RequestMapping("/api/site")
@@ -31,6 +37,7 @@ public class SiteConfigController
     /**
      * 站点基础信息（匿名只读）
      */
+    @Operation(summary = "获取站点基础配置")
     @GetMapping("/config")
     public AjaxResult config()
     {

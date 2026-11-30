@@ -19,11 +19,15 @@ import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.enums.BusinessType;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 /**
  * 后台 - 文章管理
  *
  * @author site
  */
+@Tag(name = "后台-文章管理", description = "资讯文章：富文本、置顶、发布与 SEO")
 @RestController
 @RequestMapping("/cms/article")
 public class CmsArticleController extends BaseController
@@ -31,6 +35,7 @@ public class CmsArticleController extends BaseController
     @Autowired
     private ICmsArticleService articleService;
 
+    @Operation(summary = "分页查询文章", description = "支持标题、栏目、状态、置顶过滤")
     @PreAuthorize("@ss.hasPermi('cms:article:list')")
     @GetMapping("/list")
     public TableDataInfo list(CmsArticle article)
@@ -39,6 +44,7 @@ public class CmsArticleController extends BaseController
         return getDataTable(articleService.selectArticleList(article));
     }
 
+    @Operation(summary = "获取文章详情")
     @PreAuthorize("@ss.hasPermi('cms:article:query')")
     @GetMapping("/{articleId}")
     public AjaxResult getInfo(@PathVariable Long articleId)
@@ -46,6 +52,7 @@ public class CmsArticleController extends BaseController
         return AjaxResult.success(articleService.selectArticleById(articleId));
     }
 
+    @Operation(summary = "新增文章")
     @Log(title = "文章管理", businessType = BusinessType.INSERT)
     @PreAuthorize("@ss.hasPermi('cms:article:add')")
     @PostMapping
@@ -54,6 +61,7 @@ public class CmsArticleController extends BaseController
         return toAjax(articleService.insertArticle(article));
     }
 
+    @Operation(summary = "修改文章")
     @Log(title = "文章管理", businessType = BusinessType.UPDATE)
     @PreAuthorize("@ss.hasPermi('cms:article:edit')")
     @PutMapping
@@ -62,6 +70,7 @@ public class CmsArticleController extends BaseController
         return toAjax(articleService.updateArticle(article));
     }
 
+    @Operation(summary = "删除文章（软删）")
     @Log(title = "文章管理", businessType = BusinessType.DELETE)
     @PreAuthorize("@ss.hasPermi('cms:article:remove')")
     @DeleteMapping("/{articleIds}")

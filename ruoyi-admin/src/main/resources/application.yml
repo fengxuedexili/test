@@ -124,9 +124,8 @@ springdoc:
     tags-sorter: alpha
   group-configs:
     - group: 'default'
-      display-name: '所有模块'
+      display-name: '全部接口'
       paths-to-match: '/**'
-      packages-to-scan: com.ruoyi.web.controller
 
 # 防盗链配置
 referer:

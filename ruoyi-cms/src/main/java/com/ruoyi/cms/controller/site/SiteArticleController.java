@@ -18,11 +18,17 @@ import com.ruoyi.common.annotation.Anonymous;
 import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.AjaxResult;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 /**
  * 前台 - 文章
  *
  * @author site
  */
+@Tag(name = "前台-文章", description = "资讯分页与详情（匿名只读）")
+@SecurityRequirements
 @Anonymous
 @RestController
 @RequestMapping("/api/site/article")
@@ -34,6 +40,7 @@ public class SiteArticleController extends BaseController
     /**
      * 资讯分页：categoryId / title / pageNum / pageSize
      */
+    @Operation(summary = "资讯分页", description = "支持 categoryId / title / pageNum / pageSize")
     @GetMapping("/page")
     public AjaxResult page(CmsArticle query)
     {
@@ -52,6 +59,7 @@ public class SiteArticleController extends BaseController
     /**
      * 文章详情（浏览量 +1，含相关推荐）
      */
+    @Operation(summary = "文章详情", description = "浏览量 +1，含相关推荐")
     @GetMapping("/{articleId}")
     public AjaxResult detail(@PathVariable Long articleId)
     {

@@ -19,6 +19,10 @@ import com.ruoyi.common.annotation.Anonymous;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.system.service.ISysConfigService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 /**
  * 前台 - SEO（sitemap / robots）
  *
@@ -26,6 +30,8 @@ import com.ruoyi.system.service.ISysConfigService;
  *
  * @author site
  */
+@Tag(name = "前台-SEO", description = "sitemap.xml 与 robots.txt（文本/XML 输出）")
+@SecurityRequirements
 @Anonymous
 @RestController
 @RequestMapping("/api/site")
@@ -46,6 +52,7 @@ public class SiteSeoController
     @Autowired
     private ISysConfigService configService;
 
+    @Operation(summary = "站点地图 sitemap.xml")
     @GetMapping(value = "/sitemap.xml", produces = "application/xml;charset=UTF-8")
     public String sitemap(HttpServletRequest request)
     {
@@ -87,6 +94,7 @@ public class SiteSeoController
         return sb.toString();
     }
 
+    @Operation(summary = "robots.txt")
     @GetMapping(value = "/robots.txt", produces = "text/plain;charset=UTF-8")
     public String robots(HttpServletRequest request)
     {

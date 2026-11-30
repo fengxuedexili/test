@@ -19,11 +19,15 @@ import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.enums.BusinessType;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 /**
  * 后台 - 栏目管理
  *
  * @author site
  */
+@Tag(name = "后台-栏目管理", description = "官网栏目树维护（产品栏目 / 资讯栏目）")
 @RestController
 @RequestMapping("/cms/category")
 public class CmsCategoryController extends BaseController
@@ -31,6 +35,7 @@ public class CmsCategoryController extends BaseController
     @Autowired
     private ICmsCategoryService categoryService;
 
+    @Operation(summary = "查询栏目列表")
     @PreAuthorize("@ss.hasPermi('cms:category:list')")
     @GetMapping("/list")
     public AjaxResult list(CmsCategory category)
@@ -38,6 +43,7 @@ public class CmsCategoryController extends BaseController
         return AjaxResult.success(categoryService.selectCategoryList(category));
     }
 
+    @Operation(summary = "查询栏目树", description = "type：1 产品栏目 / 2 资讯栏目，不传则全部")
     @PreAuthorize("@ss.hasPermi('cms:category:list')")
     @GetMapping("/tree")
     public AjaxResult tree(@RequestParam(value = "type", required = false) String type)
@@ -45,6 +51,7 @@ public class CmsCategoryController extends BaseController
         return AjaxResult.success(categoryService.selectCategoryTree(type));
     }
 
+    @Operation(summary = "获取栏目详情")
     @PreAuthorize("@ss.hasPermi('cms:category:query')")
     @GetMapping("/{categoryId}")
     public AjaxResult getInfo(@PathVariable Long categoryId)
@@ -52,6 +59,7 @@ public class CmsCategoryController extends BaseController
         return AjaxResult.success(categoryService.selectCategoryById(categoryId));
     }
 
+    @Operation(summary = "新增栏目")
     @Log(title = "栏目管理", businessType = BusinessType.INSERT)
     @PreAuthorize("@ss.hasPermi('cms:category:add')")
     @PostMapping
@@ -60,6 +68,7 @@ public class CmsCategoryController extends BaseController
         return toAjax(categoryService.insertCategory(category));
     }
 
+    @Operation(summary = "修改栏目")
     @Log(title = "栏目管理", businessType = BusinessType.UPDATE)
     @PreAuthorize("@ss.hasPermi('cms:category:edit')")
     @PutMapping
@@ -68,6 +77,7 @@ public class CmsCategoryController extends BaseController
         return toAjax(categoryService.updateCategory(category));
     }
 
+    @Operation(summary = "删除栏目（软删）")
     @Log(title = "栏目管理", businessType = BusinessType.DELETE)
     @PreAuthorize("@ss.hasPermi('cms:category:remove')")
     @DeleteMapping("/{categoryIds}")
@@ -76,3 +86,4 @@ public class CmsCategoryController extends BaseController
         return toAjax(categoryService.deleteCategoryByIds(categoryIds));
     }
 }
+

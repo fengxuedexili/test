@@ -19,11 +19,15 @@ import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.enums.BusinessType;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 /**
  * 后台 - 门店管理
  *
  * @author site
  */
+@Tag(name = "后台-门店管理", description = "线下门店/服务网点（省市区、经纬度、类型）")
 @RestController
 @RequestMapping("/cms/store")
 public class CmsStoreController extends BaseController
@@ -31,6 +35,7 @@ public class CmsStoreController extends BaseController
     @Autowired
     private ICmsStoreService storeService;
 
+    @Operation(summary = "分页查询门店", description = "支持名称、省、市、类型、状态过滤")
     @PreAuthorize("@ss.hasPermi('cms:store:list')")
     @GetMapping("/list")
     public TableDataInfo list(CmsStore store)
@@ -39,6 +44,7 @@ public class CmsStoreController extends BaseController
         return getDataTable(storeService.selectStoreList(store));
     }
 
+    @Operation(summary = "获取门店详情")
     @PreAuthorize("@ss.hasPermi('cms:store:query')")
     @GetMapping("/{storeId}")
     public AjaxResult getInfo(@PathVariable Long storeId)
@@ -46,6 +52,7 @@ public class CmsStoreController extends BaseController
         return AjaxResult.success(storeService.selectStoreById(storeId));
     }
 
+    @Operation(summary = "新增门店")
     @Log(title = "门店管理", businessType = BusinessType.INSERT)
     @PreAuthorize("@ss.hasPermi('cms:store:add')")
     @PostMapping
@@ -54,6 +61,7 @@ public class CmsStoreController extends BaseController
         return toAjax(storeService.insertStore(store));
     }
 
+    @Operation(summary = "修改门店")
     @Log(title = "门店管理", businessType = BusinessType.UPDATE)
     @PreAuthorize("@ss.hasPermi('cms:store:edit')")
     @PutMapping
@@ -62,6 +70,7 @@ public class CmsStoreController extends BaseController
         return toAjax(storeService.updateStore(store));
     }
 
+    @Operation(summary = "删除门店（软删）")
     @Log(title = "门店管理", businessType = BusinessType.DELETE)
     @PreAuthorize("@ss.hasPermi('cms:store:remove')")
     @DeleteMapping("/{storeIds}")

@@ -1,9 +1,9 @@
 # site · 企业官网（前后端分离）
 
 > 方案 B（从零搭建）的**正式工程**。基座：RuoYi 3.9.1 / Spring Boot 3.5.11 / JDK 17+。
-> 规划文档在 `..\1117\docs\`，本工程按 `docs/11` 的「方案 B」执行；Day 1 = 基座与数据层，Day 2 = 内容模型与前台接口，Day 3 = 前端工程与联调，Day 4 = Banner 与可视化编辑，Day 5 = 线索模块，Day 6 = 图片链路修复，Day 7 = 产品看点，Day 8 = 文章与单页，Day 9 = SEO 收口，Day 10 = 上线收口（安全与权限）+ 首页资讯，Day 11 = 产品系列与门店查询，Day 12 = 后台看板 + 单页区块可视化，Day 13 = M1 上线准备（Git / 生产配置 / Nginx / 安全自检 / 冒烟）。
+> 规划文档在 `..\1117\docs\`，本工程按 `docs/11` 的「方案 B」执行；Day 1 = 基座与数据层，Day 2 = 内容模型与前台接口，Day 3 = 前端工程与联调，Day 4 = Banner 与可视化编辑，Day 5 = 线索模块，Day 6 = 图片链路修复，Day 7 = 产品看点，Day 8 = 文章与单页，Day 9 = SEO 收口，Day 10 = 上线收口（安全与权限）+ 首页资讯，Day 11 = 产品系列与门店查询，Day 12 = 后台看板 + 单页区块可视化，Day 13 = M1 上线准备，Day 14 = Swagger 接口文档集成。
 
-## 1. 当前状态（Day 1–13 已完成）
+## 1. 当前状态（Day 1–14 已完成）
 
 | 项 | 状态 |
 |---|---|
@@ -32,7 +32,8 @@
 | **官网前台 `site-web`** | ✅ Vue3 + Vite6 + Vuex，80；首页/产品/资讯/门店/预约/单页；`npm run build` 通过 |
 | 安全基线 | ✅ 去掉了 demo 的匿名上传/越权白名单；DB 密码与 JWT secret 支持环境变量覆盖 |
 | 图片/上传链路 | ✅ 上传目录改为项目根 `uploadPath`（`SITE_UPLOAD_PATH` 可覆盖）；路径反斜杠归一；前台/后台代理 `/profile` |
-| **M1 上线准备** | ✅ Git 已推送 GitHub（`origin/main`，`fde2ee2`，tag `v0.1.0`）；`application-prod.yml`（关 Swagger/Druid、JWT fail-fast）；Nginx/systemd/env 模板；CORS 可配置；一键冒烟（29 项） |
+| **M1 上线准备** | ✅ Git 已推送 GitHub（`origin/main`，tag `v0.1.0`）；`application-prod.yml`（关 Swagger/Druid、JWT fail-fast）；Nginx/systemd/env 模板；CORS 可配置；一键冒烟（29 项） |
+| **Swagger 接口文档** | ✅ springdoc 2.8.16；分组 `cms-admin`（35 路径）/ `site-api`（14 路径）；JWT Authorize；18 个控制器中文 `@Tag/@Operation`；生产关闭 |
 | 上线待办（OSS / 域名证书 / 地图 / 预渲染） | ⏳ 需外部资源或单独排期 |
 
 ## 2. 目录结构
@@ -242,6 +243,7 @@ bin\dev-admin.bat                   # 后台 5174
 | `docs\day-11-系列与门店.md` | Day 11：产品系列 / 门店 CRUD 与前台 `/store` |
 | `docs\day-12-看板与区块编辑器.md` | Day 12：运营看板 / 单页 blocks 可视化 |
 | `docs\day-13-M1上线准备.md` | Day 13：Git / 生产配置 / Nginx / 安全自检 / 冒烟 |
+| `docs\day-14-Swagger集成.md` | Day 14：Swagger 分组 / JWT 授权 / 注解规范 |
 | `deploy\README.md` | 生产部署手册（环境变量、systemd、Nginx、发布回滚） |
 | `git.md` | Git 当前状态、远端选择、推送指令与日常流程 |
 | `阶段性总结.md` | 阶段性总结：范围、功能、设计、验证、风险与下一阶段 |

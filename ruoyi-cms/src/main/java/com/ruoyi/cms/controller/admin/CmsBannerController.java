@@ -19,11 +19,15 @@ import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.enums.BusinessType;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 /**
  * 后台 - Banner 管理
  *
  * @author site
  */
+@Tag(name = "后台-Banner管理", description = "首页/产品中心轮播位（图片/视频、时段、排序）")
 @RestController
 @RequestMapping("/cms/banner")
 public class CmsBannerController extends BaseController
@@ -31,6 +35,7 @@ public class CmsBannerController extends BaseController
     @Autowired
     private ICmsBannerService bannerService;
 
+    @Operation(summary = "分页查询 Banner")
     @PreAuthorize("@ss.hasPermi('cms:banner:list')")
     @GetMapping("/list")
     public TableDataInfo list(CmsBanner banner)
@@ -39,6 +44,7 @@ public class CmsBannerController extends BaseController
         return getDataTable(bannerService.selectBannerList(banner));
     }
 
+    @Operation(summary = "获取 Banner 详情")
     @PreAuthorize("@ss.hasPermi('cms:banner:query')")
     @GetMapping("/{bannerId}")
     public AjaxResult getInfo(@PathVariable Long bannerId)
@@ -46,6 +52,7 @@ public class CmsBannerController extends BaseController
         return AjaxResult.success(bannerService.selectBannerById(bannerId));
     }
 
+    @Operation(summary = "新增 Banner")
     @Log(title = "Banner管理", businessType = BusinessType.INSERT)
     @PreAuthorize("@ss.hasPermi('cms:banner:add')")
     @PostMapping
@@ -54,6 +61,7 @@ public class CmsBannerController extends BaseController
         return toAjax(bannerService.insertBanner(banner));
     }
 
+    @Operation(summary = "修改 Banner")
     @Log(title = "Banner管理", businessType = BusinessType.UPDATE)
     @PreAuthorize("@ss.hasPermi('cms:banner:edit')")
     @PutMapping
@@ -62,6 +70,7 @@ public class CmsBannerController extends BaseController
         return toAjax(bannerService.updateBanner(banner));
     }
 
+    @Operation(summary = "删除 Banner")
     @Log(title = "Banner管理", businessType = BusinessType.DELETE)
     @PreAuthorize("@ss.hasPermi('cms:banner:remove')")
     @DeleteMapping("/{bannerIds}")

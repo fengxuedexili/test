@@ -24,11 +24,15 @@ import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.enums.BusinessType;
 import com.ruoyi.common.utils.poi.ExcelUtil;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 /**
  * 后台 - 线索管理
  *
  * @author site
  */
+@Tag(name = "后台-线索管理", description = "预约/加盟/招聘/售后线索的跟进与导出")
 @RestController
 @RequestMapping("/cms/lead")
 public class CmsLeadController extends BaseController
@@ -36,6 +40,7 @@ public class CmsLeadController extends BaseController
     @Autowired
     private ICmsLeadService leadService;
 
+    @Operation(summary = "分页查询线索", description = "支持类型、状态、手机号、地区、时间范围过滤")
     @PreAuthorize("@ss.hasPermi('cms:lead:list')")
     @GetMapping("/list")
     public TableDataInfo list(CmsLead lead)
@@ -44,6 +49,7 @@ public class CmsLeadController extends BaseController
         return getDataTable(leadService.selectLeadList(lead));
     }
 
+    @Operation(summary = "获取线索详情")
     @PreAuthorize("@ss.hasPermi('cms:lead:query')")
     @GetMapping("/{leadId}")
     public AjaxResult getInfo(@PathVariable Long leadId)
@@ -51,6 +57,7 @@ public class CmsLeadController extends BaseController
         return AjaxResult.success(leadService.selectLeadById(leadId));
     }
 
+    @Operation(summary = "更新线索跟进", description = "更新状态、处理人、备注等")
     @Log(title = "线索管理", businessType = BusinessType.UPDATE)
     @PreAuthorize("@ss.hasPermi('cms:lead:edit')")
     @PutMapping
@@ -59,6 +66,7 @@ public class CmsLeadController extends BaseController
         return toAjax(leadService.updateLead(lead));
     }
 
+    @Operation(summary = "删除线索")
     @Log(title = "线索管理", businessType = BusinessType.DELETE)
     @PreAuthorize("@ss.hasPermi('cms:lead:remove')")
     @DeleteMapping("/{leadIds}")
@@ -67,6 +75,7 @@ public class CmsLeadController extends BaseController
         return toAjax(leadService.deleteLeadByIds(leadIds));
     }
 
+    @Operation(summary = "导出线索 Excel", description = "按当前筛选条件导出 xlsx")
     @Log(title = "线索管理", businessType = BusinessType.EXPORT)
     @PreAuthorize("@ss.hasPermi('cms:lead:export')")
     @PostMapping("/export")

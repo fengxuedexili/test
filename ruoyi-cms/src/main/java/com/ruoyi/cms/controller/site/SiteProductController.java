@@ -19,11 +19,17 @@ import com.ruoyi.common.annotation.Anonymous;
 import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.AjaxResult;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 /**
  * 前台 - 产品
  *
  * @author site
  */
+@Tag(name = "前台-产品", description = "产品分页、首页推荐、产品详情（匿名只读）")
+@SecurityRequirements
 @Anonymous
 @RestController
 @RequestMapping("/api/site/product")
@@ -35,6 +41,7 @@ public class SiteProductController extends BaseController
     /**
      * 产品分页：categoryId / categorySlug / keyword / pageNum / pageSize
      */
+    @Operation(summary = "产品分页", description = "支持 categoryId / categorySlug / keyword / pageNum / pageSize")
     @GetMapping("/page")
     public AjaxResult page(CmsProduct query)
     {
@@ -53,6 +60,7 @@ public class SiteProductController extends BaseController
     /**
      * 首页明星产品
      */
+    @Operation(summary = "首页推荐产品")
     @GetMapping("/recommend")
     public AjaxResult recommend(@RequestParam(value = "limit", required = false, defaultValue = "6") int limit)
     {
@@ -62,6 +70,7 @@ public class SiteProductController extends BaseController
     /**
      * 产品详情（含相关推荐；浏览量 +1）
      */
+    @Operation(summary = "产品详情", description = "含相关推荐；浏览量 +1")
     @GetMapping("/{productId}")
     public AjaxResult detail(@PathVariable Long productId)
     {

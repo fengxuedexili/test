@@ -19,11 +19,15 @@ import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.enums.BusinessType;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 /**
  * 后台 - 产品管理
  *
  * @author site
  */
+@Tag(name = "后台-产品管理", description = "官网产品：图集、卖点、参数、下载、看点长图")
 @RestController
 @RequestMapping("/cms/product")
 public class CmsProductController extends BaseController
@@ -31,6 +35,7 @@ public class CmsProductController extends BaseController
     @Autowired
     private ICmsProductService productService;
 
+    @Operation(summary = "分页查询产品", description = "支持名称、型号、栏目、系列、状态过滤")
     @PreAuthorize("@ss.hasPermi('cms:product:list')")
     @GetMapping("/list")
     public TableDataInfo list(CmsProduct product)
@@ -39,6 +44,7 @@ public class CmsProductController extends BaseController
         return getDataTable(productService.selectProductList(product));
     }
 
+    @Operation(summary = "获取产品详情", description = "返回产品并解析 images / sellingPoints / params / downloads 等 JSON 字段")
     @PreAuthorize("@ss.hasPermi('cms:product:query')")
     @GetMapping("/{productId}")
     public AjaxResult getInfo(@PathVariable Long productId)
@@ -46,6 +52,7 @@ public class CmsProductController extends BaseController
         return AjaxResult.success(productService.selectProductById(productId));
     }
 
+    @Operation(summary = "新增产品")
     @Log(title = "产品管理", businessType = BusinessType.INSERT)
     @PreAuthorize("@ss.hasPermi('cms:product:add')")
     @PostMapping
@@ -54,6 +61,7 @@ public class CmsProductController extends BaseController
         return toAjax(productService.insertProduct(product));
     }
 
+    @Operation(summary = "修改产品")
     @Log(title = "产品管理", businessType = BusinessType.UPDATE)
     @PreAuthorize("@ss.hasPermi('cms:product:edit')")
     @PutMapping
@@ -62,6 +70,7 @@ public class CmsProductController extends BaseController
         return toAjax(productService.updateProduct(product));
     }
 
+    @Operation(summary = "删除产品（软删）")
     @Log(title = "产品管理", businessType = BusinessType.DELETE)
     @PreAuthorize("@ss.hasPermi('cms:product:remove')")
     @DeleteMapping("/{productIds}")

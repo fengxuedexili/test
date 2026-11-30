@@ -10,7 +10,7 @@ spring:
             # 主库数据源
             master:
                 url: jdbc:mysql://localhost:3306/site?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
-                username: ${SITE_DB_USERNAME:root}
+                username: ${SITE_DB_USERNAME:test}
                 password: ${SITE_DB_PASSWORD:}
             # 从库数据源
             slave:

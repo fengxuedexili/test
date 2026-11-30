@@ -108,12 +108,15 @@ mysql -uroot -p site < sql/18-company-demo.sql   # 仅开发环境（公司展�
 
 ```powershell
 $env:SITE_DB_PASSWORD='你的数据库密码'      # PowerShell
-$env:SITE_DB_USERNAME='root'                # 可选，默认 root
+$env:SITE_DB_USERNAME='test'                # 可选；application-druid.yml 默认 test
 ```
 
 ```bash
 export SITE_DB_PASSWORD='你的数据库密码'    # Linux/macOS
 ```
+
+> 注意：修改 `application-druid.yml` 后必须重新执行 `mvn -DskipTests package` 并重启；运行中的 jar 读取的是**打包时**的配置，源码改动不会自动生效。
+> 环境变量 `SITE_DB_USERNAME` 优先级高于 yml 默认值，如启动日志仍显示旧用户，先检查 `$env:SITE_DB_USERNAME` 是否被设置。
 
 JWT 密钥同理：`SITE_TOKEN_SECRET`（有开发默认值，生产必须覆盖）。
 
